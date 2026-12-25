@@ -224,6 +224,18 @@ When you think you're done, treat that as your first draft. Have a fresh subagen
 Use quick previews while you work and leave enough time for a really sharp final render. Look over that final version too and tell me what's still weak or what you couldn't check.
 ```
 
+## Fix flaky tests for good
+stage: debug
+when: When CI fails at random and people just hit re-run. The weekly part needs a tool that can schedule tasks.
+
+### @bcherny
+source: https://x.com/bcherny/status/2135821793848156191
+why: Asks for root causes instead of retries, and points the agent at real CI data to find them.
+
+```prompt
+fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.
+```
+
 ## Find the 10x speedup
 stage: perf
 when: When the code works but is slow and the obvious fixes are done.
@@ -260,6 +272,14 @@ Open PRs for the wins you find. Label each one "CI Win" at the top of the descri
 3. Risk associated with merging (high, medium or low)
 
 Rank all the PRs you open in your response to me, sorted by size of win and risk (high win low risk at top). If you find enough wins, ask me for permission and I'll let you start to auto merge the low risk ones
+```
+
+### @bcherny
+source: https://x.com/bcherny/status/2135821801209184764
+why: One line with a number to hit, and it leaves the how to the agent. The weekly part needs a tool that can schedule tasks.
+
+```prompt
+optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly
 ```
 
 ## Purge useless tests
