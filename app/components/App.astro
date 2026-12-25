@@ -1,0 +1,35 @@
+---
+import { cases } from '../lib/prompts';
+import { SITE } from '../lib/site';
+
+// Prompt text comes from contributors, so "<" is escaped before it goes into the page.
+const data = JSON.stringify(cases).replace(/</g, '\\u003c');
+---
+
+<main class="page" id="app" data-base={SITE.base} data-name={SITE.name}>
+  <header>
+    <div>
+      <div class="brand">🐐 {SITE.name}</div>
+      <div class="tagline">{SITE.tagline}</div>
+    </div>
+    <a class="add" href={`${SITE.github}/issues/new?template=suggest-a-prompt.yml`} target="_blank" rel="noopener">+ Add a prompt</a>
+  </header>
+  <div class="searchwrap">
+    <span class="icon" aria-hidden="true">🔎</span>
+    <input class="search" id="q" type="search" aria-label="Search prompts" placeholder="What are you about to do? Or @author" autocomplete="off" />
+    <span class="kbd">/</span>
+  </div>
+  <div class="stages" id="stages"></div>
+  <div class="authors" id="authors"></div>
+  <div id="grid"></div>
+  <footer>
+    <span>Prompts belong to the people who wrote them. <a href={`${SITE.github}#credit-and-removal`}>Credit and removal</a></span>
+    <a href={SITE.github}>Source on GitHub</a>
+  </footer>
+</main>
+<div id="popup-root"></div>
+
+<script type="application/json" id="data" set:html={data} />
+<script>
+  import '../scripts/app.js';
+</script>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, SITE } from '../lib/site';
+---
+
+<Base title={`Not found · ${SITE.name}`} description="This page does not exist." path="/404" noindex>
+  <main class="notfound">
+    <h2>Nothing here</h2>
+    <p class="when">That prompt does not exist, or it was renamed.</p>
+    <p><a href={href('/')}>See all prompts</a></p>
+  </main>
+</Base>

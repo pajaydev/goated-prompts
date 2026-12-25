@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import App from '../components/App.astro';
+import Base from '../layouts/Base.astro';
+import { cases, type UseCase } from '../lib/prompts';
+import { SITE } from '../lib/site';
+
+// One page per use case, so each prompt has its own address to share.
+// The page is the same app; the script opens the popup that matches the address.
+export const getStaticPaths = (() => {
+  return cases.map((useCase) => ({ params: { slug: useCase.slug }, props: { useCase } }));
+}) satisfies GetStaticPaths;
+
+type Props = { useCase: UseCase };
+
+const { useCase } = Astro.props;
+const authors = useCase.variants.map((v) => '@' + v.author).join(', ');
+const description = `${useCase.when} Prompt by ${authors}.`;
+---
+
+<Base title={`${useCase.title} · ${SITE.name}`} description={description} path={`/${useCase.slug}/`}>
+  <h1 class="sr-only">{useCase.title}</h1>
+  <p class="sr-only">{description}</p>
+  <App />
+</Base>

@@ -1,0 +1,58 @@
+name: Suggest a prompt
+description: Share a prompt you use or one you saw someone post. No git needed.
+title: 'Prompt: '
+labels: [prompt]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: What is it for?
+      description: A short name for the use case.
+      placeholder: Cleanup pass
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      description: When in the work do you reach for it?
+      options: [plan, build, debug, perf, test, review, docs, ship, agents]
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When to use it
+      placeholder: After the agent finishes a diff, before you review it.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Who wrote it?
+      description: Their handle, so they get the credit. Use your own if it is yours.
+      placeholder: '@handle'
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the original post
+      placeholder: https://x.com/handle/status/123
+    validations:
+      required: true
+  - type: input
+    id: why
+    attributes:
+      label: Why is it good?
+      description: One line.
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: The prompt
+      description: The full text, exactly as posted.
+      render: text
+    validations:
+      required: true

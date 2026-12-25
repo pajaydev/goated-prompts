@@ -1,0 +1,10 @@
+---
+import App from '../components/App.astro';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+
+<Base title={SITE.name} description={SITE.description} path="/">
+  <h1 class="sr-only">{SITE.name}</h1>
+  <App />
+</Base>
